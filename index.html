@@ -20,7 +20,7 @@ body{
     radial-gradient(900px 520px at 50% 112%,#dcf1fb 0%,rgba(220,241,251,0) 62%);
   background-repeat:no-repeat;background-attachment:fixed;
 }
-.wrap{max-width:1120px;margin:0 auto;padding:34px 20px 76px}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 20px 76px}
 /* 标题：赛博朋克霓虹风 */
 header{
   position:relative;text-align:center;margin:4px 0 30px;padding:30px 20px 34px;
@@ -135,6 +135,22 @@ header .rule::after{right:-14px;background:#ff2e88;box-shadow:0 0 10px #ff2e88}
 .card h2{font-size:18px;margin:0 0 12px;color:#132741;display:flex;align-items:center;gap:10px;font-weight:700}
 .step{display:inline-flex;width:26px;height:26px;border-radius:9px;background:linear-gradient(160deg,#5b9bf8,#2f6ee8);color:#fff;font-size:14px;font-weight:700;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(47,110,232,.28)}
 .hint{font-size:14px;color:#5d6b7e;margin:0 0 12px;line-height:1.75}
+.scoreRules{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin:0 0 14px}
+.scoreRuleCol{background:rgba(238,244,253,.62);border:1px solid rgba(31,56,88,.08);border-radius:14px;padding:11px 14px}
+.ruleHead{font-size:14px;font-weight:700;color:#1b3a63;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid rgba(31,56,88,.09)}
+.ruleLine{display:flex;gap:8px;font-size:13px;color:#54677d;line-height:1.7;padding:2px 0}
+.ruleKey{flex:0 0 78px;font-weight:700;color:#1b3a63}
+.stu .tag{margin-left:5px}
+.tag.status{background:rgba(238,244,253,.95);color:#1b3a63;border:1px solid rgba(31,56,88,.12)}
+.tag.status.unsub{background:#ffebee;color:#c62828;border-color:#ef9a9a}
+.tag.status.artificial{background:#fdecea;color:#b71c1c;border-color:#ef9a9a}
+.attendOps{display:grid;grid-template-columns:36px 1fr;gap:6px 6px;margin-top:8px;padding:8px 10px;
+  border:1px solid rgba(31,56,88,.11);border-radius:11px;background:rgba(238,244,253,.45);align-items:center}
+.attendLbl{grid-column:1;grid-row:1/3;font-size:12px;color:#8b98a8;font-weight:700;letter-spacing:1px}
+.attendRow{display:flex;gap:6px;flex-wrap:nowrap}
+.attendRow .btn.sm{white-space:nowrap}
+.attendRow.r1{grid-column:2;grid-row:1}
+.attendRow.r2{grid-column:2;grid-row:2}
 .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
 .btn{
   border:1px solid rgba(31,56,88,.13);background:linear-gradient(180deg,#fff,#f4f8fd);color:#22364d;
@@ -149,6 +165,8 @@ header .rule::after{right:-14px;background:#ff2e88;box-shadow:0 0 10px #ff2e88}
 .btn.primary:hover{background:linear-gradient(180deg,#4a8bf8,#2f6ee8);box-shadow:0 5px 12px rgba(37,99,235,.38),0 12px 26px rgba(37,99,235,.3)}
 .btn.sm{padding:4px 10px;font-size:13px;border-radius:10px;font-weight:600;background:linear-gradient(180deg,#fff,#eff4fa);border-color:rgba(19,39,65,.17);box-shadow:0 1px 3px rgba(31,56,88,.12),0 4px 10px rgba(31,56,88,.09);color:#243a52}
 .btn.sm:hover{background:#fff;border-color:rgba(19,39,65,.26);box-shadow:0 3px 8px rgba(31,56,88,.16),0 8px 18px rgba(31,56,88,.12);transform:translateY(-1px)}
+.btn.is-off,.btn.is-off:hover{background:#f2f5f9;border-color:rgba(31,56,88,.10);color:#a7b3c1;cursor:not-allowed;
+  box-shadow:none;transform:none;pointer-events:none}
 .btn.primary.sm{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:transparent;color:#fff;box-shadow:0 2px 6px rgba(37,99,235,.34),0 6px 14px rgba(37,99,235,.22)}
 .btn.danger{background:linear-gradient(180deg,#fff,#fff6f6);border-color:rgba(229,72,77,.42);color:#d93b40;box-shadow:0 2px 5px rgba(229,72,77,.16),0 8px 18px rgba(229,72,77,.12)}
 .btn.danger:hover{background:#fff5f5;border-color:#e5484d;box-shadow:0 4px 10px rgba(229,72,77,.24),0 12px 24px rgba(229,72,77,.16)}
@@ -188,9 +206,14 @@ header .rule::after{right:-14px;background:#ff2e88;box-shadow:0 0 10px #ff2e88}
 .badge.gray{background:rgba(238,241,246,.9);color:#61707f}
 .badge.warn{background:rgba(255,244,229,.95);color:#c25e00}
 .clsInput{border:1px solid rgba(19,39,65,.16);border-radius:12px;padding:6px 10px;font-size:14px;font-family:inherit;color:#16233a;width:200px;max-width:100%;background:#fff;box-shadow:0 1px 3px rgba(31,56,88,.12),inset 0 1px 0 #fff}
-.namegrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.namegrid span{background:rgba(255,255,255,.86);border:1px solid rgba(19,39,65,.08);border-radius:10px;padding:3px 10px;font-size:14px}
-.namegrid span i{font-style:normal;color:#93a2b3;font-size:12px;margin-right:4px}
+/* 名单用等宽网格：列宽一致、同一行高度拉平，展开的考勤留在格内。
+   200px 是算出来的下限——四字姓名 + 已交 + 标为未交 刚好一行放得下，不会因为姓名长短换行破坏对齐 */
+.namegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px;align-items:stretch}
+.namegrid > span{display:block;background:rgba(255,255,255,.86);border:1px solid rgba(19,39,65,.08);border-radius:10px;
+  padding:6px 10px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.namegrid > span i{font-style:normal;color:#93a2b3;font-size:12px;margin-right:4px}
+/* 「标为未交 / 撤销补交」跟「已交」并排，把右边空位用掉，卡片少一行 */
+.namegrid > span > .btn.sm{display:inline-block;margin:0 0 0 6px;padding:1px 6px;font-size:11px;line-height:1.5;vertical-align:middle}
 details summary{cursor:pointer;font-size:14px;color:#2563eb;font-weight:700;margin-top:10px;outline:none}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
 .stat{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.85);border-radius:18px;padding:12px 20px;min-width:116px;text-align:center;box-shadow:0 1px 3px rgba(31,56,88,.05)}
@@ -205,16 +228,49 @@ details summary{cursor:pointer;font-size:14px;color:#2563eb;font-weight:700;marg
 .sec-title{font-size:16px;font-weight:700;color:#132741;margin:20px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sec-title.big{font-size:20px;gap:10px}
 .sec-title .hi{color:#d93b40}
-.miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:10px}
+/* 未交 / 请假免交的卡片固定一行 5 个，卡片窄一点、排满不留大空位 */
+.miss{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:1080px){.miss{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:840px){.miss{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.miss{grid-template-columns:repeat(2,1fr)}}
 .stu{background:rgba(255,255,255,.88);border:1px solid rgba(229,72,77,.26);border-radius:16px;padding:10px 12px;box-shadow:0 1px 3px rgba(229,72,77,.07)}
 .stu b{display:block;font-size:20px;color:#d93b40;font-weight:700;letter-spacing:1px}
 .stu .ops{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.attendFold{margin-top:6px}
+.attendFold summary{cursor:pointer;font-size:12px;color:#8b98a8;font-weight:700;padding:3px 0;user-select:none}
+.attendFold summary::marker{color:#8b98a8}
+/* 已交名单里展开的考勤：不占整行。背景框直接落在 <details> 上，
+   把「考勤」折叠标题和四个按钮一起圈进去，只留一个框、不再重复写「考勤」小字 */
+.namegrid > span .attendFold{margin-top:4px;padding:2px 8px 5px;border:1px solid rgba(31,56,88,.11);
+  border-radius:11px;background:rgba(238,244,253,.45)}
+.namegrid > span .attendFold summary{margin:0;padding:1px 0 2px;font-size:12px;line-height:1.5}
+.namegrid > span .attendOps{min-width:0;max-width:100%;margin-top:0;padding:0;border:0;background:none;
+  grid-template-columns:1fr;gap:4px 0}
+.namegrid > span .attendLbl{display:none}
+.namegrid > span .attendRow .btn.sm{flex:1 1 0;min-width:0;padding:3px 4px}
+.namegrid > span .attendRow.r1,.namegrid > span .attendRow.r2{grid-column:1}
+/* 未交 / 请假免交卡片里的考勤：跟已交名单同一套做法——框落在 details 上，
+   「考勤」标题和四个按钮共用一个框，内部不再重复写「考勤」，收起时只占一行 */
+.stu .attendFold{margin-top:6px;padding:2px 8px 4px;border:1px solid rgba(31,56,88,.11);
+  border-radius:11px;background:rgba(238,244,253,.45)}
+.stu .attendFold summary{margin:0;padding:0 0 1px;font-size:12px;line-height:1.45}
+.stu .attendFold .attendOps{margin-top:2px;padding:0;border:0;background:none;grid-template-columns:1fr;gap:4px 0}
+.stu .attendFold .attendLbl{display:none}
+.stu .attendFold .attendRow.r1,.stu .attendFold .attendRow.r2{grid-column:1}
+.stu .attendFold .attendRow .btn.sm{flex:1 1 0;min-width:0;padding:3px 4px}
+/* 未交名单 / 请假免交 也做成折叠，投屏时默认只看到一行标题和人数 */
+.foldSec{margin:20px 0 0}
+.foldSec > summary{font-size:16px;margin-top:0;line-height:1.5}
+.foldSec .miss{margin-top:10px}
 .stu.gone{display:none}
 .empty{background:rgba(235,249,241,.85);border:1px solid rgba(28,155,86,.22);color:#14663a;border-radius:16px;padding:13px 16px;font-size:15px;font-weight:700}
 .tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
 .tag.leave{background:rgba(255,244,229,.95);color:#c25e00}
 .tag.exempt{background:rgba(240,235,250,.95);color:#4a3ba8}
 .tag.makeup{background:rgba(235,249,241,.95);color:#1c9b56}
+.tag.late{background:rgba(255,243,224,.95);color:#a85b00;border:1px solid #ffd08a}
+.tag.early{background:rgba(232,240,254,.95);color:#2056a8;border:1px solid #a9c6f5}
+.tag.truancy{background:rgba(255,232,232,.95);color:#b71c1c;border:1px solid #f2a9a9}
 table.tb{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
 table.tb th,table.tb td{border:1px solid rgba(19,39,65,.09);padding:9px 11px;text-align:left;vertical-align:top}
 table.tb th{background:rgba(238,244,253,.9);color:#1b3a63;font-weight:700;white-space:nowrap}
@@ -226,6 +282,10 @@ table.tb tbody tr.off{background:rgba(245,247,250,.85);color:#93a2b3}
 table.tb tbody tr.off td.num{color:#93a2b3}
 .bname-cell{font-weight:700}
 .mini{font-size:13px;color:#8b98a8}
+/* 表格里的考勤计数：纯文字「迟1/早0/旷0」，不加底色和边框，一行放得下 */
+.attTxt{font-size:13px;color:#54677d;white-space:nowrap;letter-spacing:.2px}
+.scoreFormula{line-height:1.9;color:#6b7889}
+.scoreFormula > div{padding-left:10px;border-left:2px solid rgba(37,99,235,.25)}
 .tip{border-radius:14px;padding:12px 15px;font-size:14px;margin:12px 0;line-height:1.7;background:rgba(232,241,255,.85);color:#1b4a86;box-shadow:inset 3px 0 0 #3b82f6}
 .tip.warn{background:rgba(255,248,238,.92);color:#7a4a12;box-shadow:inset 3px 0 0 #e0a020}
 .tip.err{background:rgba(253,236,236,.92);color:#9b1c1c;box-shadow:inset 3px 0 0 #e5484d}
@@ -259,7 +319,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
   body{background:#fff!important;background-image:none!important}
   .wrap{max-width:none;padding:0}
   .card{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:1px solid #ccc!important;border-radius:10px!important;page-break-inside:avoid}
-  .stat,.stu,.empty,.namegrid span,.tab,.book{background:#fff!important;box-shadow:none!important}
+  .stat,.stu,.empty,.namegrid > span,.tab,.book{background:#fff!important;box-shadow:none!important}
   .tip{background:#fff!important;box-shadow:none!important;border:1px solid #ddd!important}
   header{background:#fff!important;border:1px solid #333!important;box-shadow:none!important;border-radius:8px!important;padding:10px!important}
   header::before,header::after{display:none!important}
@@ -279,7 +339,8 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
   /* 打印全页时，屏幕专用的操作提示不出现在纸上 */
   .tip.info,.diagtips,.clshint,.sw,.printbar,.hint{display:none!important}
   .extbar,.extnow,.exttip{display:none!important}
-  #tbFolders th:nth-child(5),#tbFolders td:nth-child(5){display:none!important}
+  #tbFolders th:nth-child(5),#tbFolders td:nth-child(5),
+  #tbFolders th:nth-child(6),#tbFolders td:nth-child(6){display:none!important}
   .pane .row,
   #classPickRow,
   .scorecfg{display:none!important}
@@ -356,7 +417,24 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
 
 <section class="card" id="secScore" hidden>
   <h2><span class="step">3</span>平时分计分</h2>
-  <p class="hint">只在<b>批量检查</b>出结果后出现。平时分满分 100，<b>应交 = 计入的作业次数 − 请假/免交次数</b>，补交算已交，请假/免交那几次不扣分。最后一列是<b>期末要考多少分才及格（总评 60）</b>。</p>
+  <p class="hint" style="margin-bottom:10px">只在<b>批量检查</b>出结果后出现。平时分满分 100 = <b>作业分 60</b> + <b>出勤分 40</b>。最后一列是<b>期末要考多少分才及格（总评 60）</b>。</p>
+  <div class="scoreRules">
+    <div class="scoreRuleCol">
+      <div class="ruleHead">平时分机制（满分 100）</div>
+      <div class="ruleLine"><span class="ruleKey">构成</span>作业分 60 ＋ 出勤分 40</div>
+      <div class="ruleLine"><span class="ruleKey">作业分</span>100 × 已交 ÷ 应交，再 × 60%</div>
+      <div class="ruleLine"><span class="ruleKey">应交</span>计入的作业次数 − 请假/免交次数</div>
+      <div class="ruleLine"><span class="ruleKey">补交</span>算已交</div>
+      <div class="ruleLine"><span class="ruleKey">算法</span>下方选按比例 / 固定扣分 / 宽限次数</div>
+    </div>
+    <div class="scoreRuleCol">
+      <div class="ruleHead">出勤分机制（满分 40）</div>
+      <div class="ruleLine"><span class="ruleKey">公式</span>(100 − 扣分) × 40%，最低 0</div>
+      <div class="ruleLine"><span class="ruleKey">迟到/早退</span>合并计次，前 3 次每次 2 分，之后每次 3 分</div>
+      <div class="ruleLine"><span class="ruleKey">旷课</span>每次 8 分，满 3 次出勤分记 0</div>
+      <div class="ruleLine"><span class="ruleKey">请假</span>每次 0.5 分，只扣出勤分，不影响作业分</div>
+    </div>
+  </div>
   <div class="row scoreline">
     <label for="scoreWeight" style="font-weight:600">平时分占总分</label>
     <input id="scoreWeight" class="clsInput" type="number" min="30" max="70" step="5" value="50" style="width:92px">
@@ -364,9 +442,9 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     <span class="status" id="scoreStatus"></span>
   </div>
   <div class="row scorecfg" style="margin-top:2px">
-    <label for="scoreMode" style="font-weight:600">扣分规则</label>
+    <label for="scoreMode" style="font-weight:600">作业分算法</label>
     <select id="scoreMode" class="clsInput" style="width:auto;min-width:180px">
-      <option value="prop">按比例扣（100 × 已交 ÷ 应交）</option>
+      <option value="prop">按比例（100 × 已交 ÷ 应交）</option>
       <option value="fixed">每次缺交固定扣分</option>
     </select>
     <span id="scoreFixBox" hidden>
@@ -379,7 +457,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     </span>
   </div>
   <div id="scoreOut"></div>
-  <div class="mini" id="scoreFormula" style="margin-top:8px"></div>
+  <div class="mini scoreFormula" id="scoreFormula" style="margin-top:8px"></div>
 </section>
 
 <section class="card" id="secMarks">
@@ -1108,11 +1186,20 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     return list;
   }
 
-  function findMark(cls, name, batch) {
+  var ATTEND_TYPES = { late: '迟到', early: '早退', truancy: '旷课' };
+
+  function markGroup(type) {
+    return ATTEND_TYPES[type] ? 'attend' : 'work';
+  }
+
+  function findMark(cls, name, batch, group) {
+    group = group || 'work';
     var exact = null, any = null;
     for (var i = 0; i < state.marks.length; i++) {
       var m = state.marks[i];
       if (m['class'] !== cls || m.name !== name) continue;
+      /* 旧标记没有 group 字段，按作业组处理，保持兼容 */
+      if ((m.group || 'work') !== group) continue;
       if (m.batch === batch) { exact = m; break; }
       if (!m.batch) any = m;
     }
@@ -1120,15 +1207,25 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
   }
 
   function setMark(cls, name, type, batch) {
+    var group = markGroup(type);
+    /* 只有请假=人没来，才清考勤；免交的人可能照常来上课，考勤标记要留着 */
+    var isLeave = (type === 'leave');
     var next = [];
     for (var i = 0; i < state.marks.length; i++) {
       var m = state.marks[i];
-      if (m['class'] === cls && m.name === name && m.batch === (batch || '')) continue;
+      /* 同组互斥：作业状态只替作业状态，出勤只替出勤 */
+      if (m['class'] === cls && m.name === name && m.batch === (batch || '') &&
+          (m.group || 'work') === group) continue;
+      /* 标请假 = 这一次人没来，旧的考勤标记一并清掉，避免重复扣分；
+         整学期请假（batch 为空）则清掉这个人所有作业的考勤标记 */
+      if (isLeave && m['class'] === cls && m.name === name && (m.group || 'work') === 'attend') {
+        if (!batch || m.batch === batch) continue;
+      }
       next.push(m);
     }
     if (type) {
       next.push({
-        'class': cls, name: name, type: type, batch: batch || '',
+        'class': cls, name: name, type: type, batch: batch || '', group: group,
         note: '', at: new Date().toISOString()
       });
     }
@@ -1200,6 +1297,12 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         missing.push(st);
       }
     }
+    /* 出勤标记独立读取，和作业状态互不覆盖 */
+    var attend = {};
+    for (var k = 0; k < students.length; k++) {
+      var am = findMark(cls, students[k].name, batchName, 'attend');
+      if (am && ATTEND_TYPES[am.type]) attend[students[k].name] = am.type;
+    }
     return {
       batchName: batchName,
       students: students,
@@ -1209,6 +1312,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       missing: missing,
       makeup: makeup,
       absent: absent,
+      attend: attend,
       fileCount: entries.filter(function (e) { return acceptFile(e.name); }).length
     };
   }
@@ -1243,6 +1347,13 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     var rows = names.map(function (b) {
       var es = map.get(b);
       var one = computeSingle(es, students, b);
+      var at = one.attend || {};
+      var lateN = 0, earlyN = 0, truN = 0;
+      Object.keys(at).forEach(function (nm) {
+        if (at[nm] === 'late') lateN++;
+        else if (at[nm] === 'early') earlyN++;
+        else if (at[nm] === 'truancy') truN++;
+      });
       return {
         batch: b,
         fileCount: es.length,
@@ -1250,6 +1361,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         excused: one.excused,
         presentCount: one.present.length,
         present: one.present,
+        lateN: lateN, earlyN: earlyN, truancyN: truN,
         excluded: isExcluded(cls, b)
       };
     });
@@ -1262,18 +1374,37 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       totalPresent += r.presentCount;
     });
 
+    /* 考勤按作业文件夹记：只统计计入的作业次数里的标记 */
+    var activeNames = active.map(function (r) { return r.batch; });
+    var attCount = {};
+    state.marks.forEach(function (m) {
+      if (m['class'] !== cls || (m.group || 'work') !== 'attend') return;
+      if (!ATTEND_TYPES[m.type] || activeNames.indexOf(m.batch) === -1) return;
+      if (!attCount[m.name]) attCount[m.name] = { late: 0, early: 0, truancy: 0 };
+      attCount[m.name][m.type]++;
+    });
+
     var perStudent = students.map(function (st) {
-      var cnt = 0, list = [], presentCnt = 0, excusedCnt = 0;
+      var cnt = 0, list = [], presentCnt = 0, excusedCnt = 0, leaveN = 0;
       active.forEach(function (r) {
         for (var i = 0; i < r.missing.length; i++) {
           if (r.missing[i].name === st.name) { cnt++; list.push(r.batch); break; }
         }
         if (r.present.indexOf(st.name) !== -1) presentCnt++;
         for (var j = 0; j < r.excused.length; j++) {
-          if (r.excused[j].name === st.name) { excusedCnt++; break; }
+          if (r.excused[j].name === st.name) {
+            excusedCnt++;
+            if (r.excused[j].type === 'leave') leaveN++;
+            break;
+          }
         }
       });
-      return { name: st.name, seq: st.seq, count: cnt, batches: list, present: presentCnt, excused: excusedCnt };
+      var ac = attCount[st.name] || { late: 0, early: 0, truancy: 0 };
+      return {
+        name: st.name, seq: st.seq, count: cnt, batches: list,
+        present: presentCnt, excused: excusedCnt, leave: leaveN,
+        late: ac.late, early: ac.early, truancy: ac.truancy
+      };
     });
     perStudent.sort(function (a, b) {
       if (b.count !== a.count) return b.count - a.count;
@@ -1543,6 +1674,35 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     }).join('') + '</div>';
   }
 
+  /* 考勤折叠：点三角才展开四个按钮，卡片矮一半。
+     leaveOff=true 用于已交名单——人已经交作业＝当天来了，请假置灰不可点；
+     未交、免交的卡片传 false，请假照常能点 */
+  function attendFold(name, leaveOff) {
+    return '<details class="attendFold"><summary>考勤</summary>' +
+      attendBtns(name, true, leaveOff === true) + '</details>';
+  }
+
+  /* 考勤框：请假归到这里，和旷课同一行；迟到、早退第二行。
+     withLeave=false 用于已请假的人（人没来，不该再打考勤）
+     leaveOff=true 用于已交名单（人来了，请假置灰） */
+  function attendBtns(name, withLeave, leaveOff) {
+    var n = esc(name);
+    var leave = '';
+    if (withLeave !== false) {
+      leave = leaveOff
+        ? '<button class="btn sm is-off" disabled title="已交作业＝当天来了，不用记请假">请假</button>'
+        : '<button class="btn sm" data-act="leave" data-name="' + n + '">请假</button>';
+    }
+    return '<span class="attendOps">' +
+      '<span class="attendLbl">考勤</span>' +
+      '<span class="attendRow r1">' + leave +
+      '<button class="btn sm" data-act="attend" data-type="truancy" data-name="' + n + '">旷课</button></span>' +
+      '<span class="attendRow r2">' +
+      '<button class="btn sm" data-act="attend" data-type="late" data-name="' + n + '">迟到</button>' +
+      '<button class="btn sm" data-act="attend" data-type="early" data-name="' + n + '">早退</button>' +
+      '</span></span>';
+  }
+
   function renderSingle() {
     var box = document.getElementById('singleOut');
     var s = state.single;
@@ -1583,44 +1743,57 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         '<button class="btn sm" id="btnExportInline" style="margin-left:8px">导出本班标记</button></div>';
     }
 
-    html += '<div class="sec-title">未交名单（' + s.missing.length + ' 人）' +
+    html += '<details class="foldSec" open><summary>未交名单（' + s.missing.length + ' 人）</summary>' +
+      '<div class="row" style="margin:10px 0 0">' +
       '<button class="btn sm" id="btnCopySingle">复制未交名单</button>' +
       '<button class="btn sm" id="btnCsvSingle">导出 CSV</button></div>';
 
     if (!s.missing.length) {
-      html += '<div class="empty">这次全部都交了。</div>';
+      html += '<div class="empty">这次全部都交了。</div></details>';
     } else {
       var abSet = {};
       (s.absent || []).forEach(function (n) { abSet[n] = 1; });
+      var atMap = s.attend || {};
       html += '<div class="miss">' + s.missing.map(function (st) {
+        var atType = atMap[st.name];
+        var atTag = atType ? '<span class="tag ' + atType + '">' + ATTEND_TYPES[atType] + '</span>' : '';
         if (abSet[st.name]) {
           return '<div class="stu" data-name="' + esc(st.name) + '" style="border-color:#ef9a9a;background:#fdf2f2">' +
-            '<b style="color:#c62828">' + esc(st.name) + '</b>' +
-            '<span class="tag" style="background:#ffebee;color:#c62828;border-color:#ef9a9a">人工标为未交</span>' +
-            '<div class="ops"><button class="btn sm" data-act="clear" data-name="' + esc(st.name) + '">撤销</button></div></div>';
-        }
-        return '<div class="stu" data-name="' + esc(st.name) + '">' +
-          '<b>' + esc(st.name) + '</b>' +
-          '<div class="ops">' +
-            '<button class="btn sm" data-act="leave" data-name="' + esc(st.name) + '">请假</button>' +
+            '<b style="color:#c62828">' + esc(st.name) +
+            '<span class="tag status unsub">未交</span><span class="tag status artificial">人工</span>' + atTag + '</b>' +
+            '<div class="ops">' +
             '<button class="btn sm" data-act="exemptAsk" data-name="' + esc(st.name) + '">免交</button>' +
             '<button class="btn sm" data-act="makeup" data-name="' + esc(st.name) + '">补交</button>' +
-          '</div>' +
+            '<button class="btn sm" data-act="clear" data-name="' + esc(st.name) + '">撤销</button></div>' +
+            attendFold(st.name, false) + '</div>';
+        }
+        return '<div class="stu" data-name="' + esc(st.name) + '">' +
+          '<b>' + esc(st.name) + '<span class="tag status unsub">未交</span>' + atTag + '</b>' +
+          '<div class="ops">' +
+          '<button class="btn sm" data-act="exemptAsk" data-name="' + esc(st.name) + '">免交</button>' +
+          '<button class="btn sm" data-act="makeup" data-name="' + esc(st.name) + '">补交</button>' +
+          '</div>' + attendFold(st.name, false) +
         '</div>';
-      }).join('') + '</div>';
+      }).join('') + '</div></details>';
     }
 
     if (s.excused.length) {
-      html += '<div class="sec-title">请假 / 免交（' + s.excused.length + ' 人）</div><div class="miss">' +
+      html += '<details class="foldSec"><summary>请假 / 免交（' + s.excused.length + ' 人）</summary><div class="miss">' +
         s.excused.map(function (e) {
           var lbl = (e.whole ? '整学期' : '本次') + (e.type === 'leave' ? '请假' : '免交');
           var st2 = e.whole
             ? 'border:1px solid #ef6c00;font-weight:700'
             : 'border:1px dashed #bcaaa4';
-          return '<div class="stu" style="border-color:#ffb74d"><b style="color:#ef6c00">' + esc(e.name) + '</b>' +
-            '<span class="tag ' + e.type + '" style="' + st2 + '">' + lbl + '</span>' +
-            '<div class="ops"><button class="btn sm" data-act="clear" data-name="' + esc(e.name) + '">撤销</button></div></div>';
-        }).join('') + '</div>';
+          /* 请假=人没来，不给考勤框；免交只是不交作业，人可能照常来，保留考勤框 */
+          var isLeaveCard = (e.type === 'leave');
+          var atType2 = (s.attend || {})[e.name];
+          var atTag2 = atType2 ? '<span class="tag ' + atType2 + '">' + ATTEND_TYPES[atType2] + '</span>' : '';
+          return '<div class="stu" style="border-color:#ffb74d"><b style="color:#ef6c00">' + esc(e.name) +
+            '<span class="tag ' + e.type + '" style="' + st2 + '">' + lbl + '</span>' + atTag2 + '</b>' +
+            '<div class="ops">' +
+            '<button class="btn sm" data-act="clear" data-name="' + esc(e.name) + '">撤销</button></div>' +
+            (isLeaveCard ? '' : attendFold(e.name, false)) + '</div>';
+        }).join('') + '</div></details>';
     }
 
     var mkSet = {};
@@ -1629,12 +1802,17 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     html += '<details style="margin-top:16px"><summary>已交名单（' + s.present.length + ' 人' +
       (mkCount ? '，其中 ' + mkCount + ' 人是补交' : '') + '）</summary><div class="namegrid">' +
       s.present.map(function (n) {
+        var atType = (s.attend || {})[n];
+        var atTag = atType ? '<span class="tag ' + atType + '">' + ATTEND_TYPES[atType] + '</span>' : '';
         if (!mkSet[n]) {
-          return '<span>' + esc(n) +
-            '<button class="btn sm" data-act="markAbsent" data-name="' + esc(n) + '" style="margin-left:6px;padding:1px 7px;font-size:12px;vertical-align:middle">标为未交</button></span>';
+          return '<span>' + esc(n) + '<span class="tag status">已交</span>' + atTag +
+            '<button class="btn sm" data-act="markAbsent" data-name="' + esc(n) + '">标为未交</button>' +
+            attendFold(n, true) + '</span>';
         }
         return '<span style="border-color:#a5d6a7;background:#f1f8e9">' + esc(n) +
-          '<button class="btn sm" data-act="clear" data-name="' + esc(n) + '" style="margin-left:6px;padding:1px 7px;font-size:12px;vertical-align:middle">撤销补交</button></span>';
+          '<span class="tag status makeup">补交</span>' + atTag +
+          '<button class="btn sm" data-act="clear" data-name="' + esc(n) + '">撤销补交</button>' +
+          attendFold(n, true) + '</span>';
       }).join('') + '</div></details>';
 
     box.innerHTML = html;
@@ -1654,11 +1832,13 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     });
     var csv = document.getElementById('btnCsvSingle');
     if (csv) csv.addEventListener('click', function () {
-      var lines = ['姓名,状态'];
-      s.missing.forEach(function (x) { lines.push(csvCell(x.name) + ',未交'); });
-      s.present.forEach(function (n) { lines.push(csvCell(n) + ',已交'); });
+      var lines = ['姓名,状态,出勤'];
+      var atAll = s.attend || {};
+      s.missing.forEach(function (x) { lines.push(csvCell(x.name) + ',未交,' + (ATTEND_TYPES[atAll[x.name]] || '')); });
+      s.present.forEach(function (n) { lines.push(csvCell(n) + ',已交,' + (ATTEND_TYPES[atAll[n]] || '')); });
       s.excused.forEach(function (e) {
-        lines.push(csvCell(e.name) + ',' + (e.whole ? '整学期' : '本次') + (e.type === 'leave' ? '请假' : '免交'));
+        lines.push(csvCell(e.name) + ',' + (e.whole ? '整学期' : '本次') + (e.type === 'leave' ? '请假' : '免交') +
+          ',' + (ATTEND_TYPES[atAll[e.name]] || ''));
       });
       downloadText('未交名单_' + (state.classPick) + '_' + (s.batchName || '') + '.csv', lines.join('\r\n'));
     });
@@ -1672,6 +1852,12 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       var name = t.getAttribute('data-name');
       var act = t.getAttribute('data-act');
       if (act === 'clear') { clearMark(state.classPick, name); return; }
+      if (act === 'attend') {
+        var tp = t.getAttribute('data-type');
+        var cur = findMark(state.classPick, name, s.batchName, 'attend');
+        setMark(state.classPick, name, (cur && cur.type === tp) ? '' : tp, s.batchName);
+        return;
+      }
       if (act === 'markAbsent') { setMark(state.classPick, name, 'absent', s.batchName); return; }
       if (act === 'exemptAsk') {
         t.parentNode.innerHTML = '<span style="font-size:12px;color:#666;margin-right:4px">免交范围：</span>' +
@@ -1738,17 +1924,22 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
 
     html += '<div class="sec-title">按作业文件夹</div>';
     html += '<table class="tb" id="tbFolders"><thead><tr><th style="width:170px">作业文件夹</th><th style="width:70px">文件数</th>' +
-      '<th style="width:80px">未交人数</th><th>未交名单</th><th style="width:88px">计入</th></tr></thead><tbody>' +
+      '<th style="width:80px">未交人数</th><th>未交名单</th>' +
+      '<th style="width:130px">迟到/早退/旷课</th><th style="width:88px">计入</th></tr></thead><tbody>' +
       b.rows.map(function (r) {
         var miss = r.missing.length
           ? r.missing.map(function (x) { return x.name; }).join('、')
           : '<span class="mini">无</span>';
         var warnTag = r.fileCount <= 3 ? ' <span class="tag leave">文件很少</span>' : '';
+        var attTxt = (r.lateN || r.earlyN || r.truancyN)
+          ? '<span class="attTxt">迟' + r.lateN + '/早' + r.earlyN + '/旷' + r.truancyN + '</span>'
+          : '<span class="mini">无</span>';
         return '<tr class="' + (r.excluded ? 'off' : '') + '">' +
           '<td class="bname-cell">' + esc(r.batch) + warnTag + '</td>' +
           '<td>' + r.fileCount + '</td>' +
           '<td class="num">' + r.missing.length + '</td>' +
           '<td>' + miss + '</td>' +
+          '<td>' + attTxt + '</td>' +
           '<td><label class="sw"><input type="checkbox" data-ex="' + esc(r.batch) + '"' + (r.excluded ? '' : ' checked') + '><span>计入</span></label></td>' +
           '</tr>';
       }).join('') + '</tbody></table>';
@@ -1806,6 +1997,25 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     return (r % 1 === 0) ? String(r) : r.toFixed(1);
   }
 
+  /* 出勤扣分：迟到+早退合并计次，前 3 次每次 2 分，之后每次 3 分；
+     旷课每次 8 分，满 3 次出勤分直接归零；请假每次 0.5 分。 */
+  function attendanceOf(p) {
+    var le = (p.late || 0) + (p.early || 0);
+    var tru = p.truancy || 0;
+    var lv = p.leave || 0;
+    var lePen = Math.min(le, 3) * 2 + Math.max(0, le - 3) * 3;
+    var truPen = tru * 8;
+    var lvPen = lv * 0.5;
+    var total = lePen + truPen + lvPen;
+    var ded = Math.max(0, 100 - total) * 0.4;
+    if (tru >= 3) ded = 0;
+    return {
+      late: p.late || 0, early: p.early || 0, truancy: tru, leave: lv,
+      leCount: le, lePen: lePen, truPen: truPen, lvPen: lvPen,
+      penalty: total, score: ded
+    };
+  }
+
   function renderScore() {
     var sec = document.getElementById('secScore');
     var box = document.getElementById('scoreOut');
@@ -1818,7 +2028,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       sec.hidden = true;
       box.innerHTML = '';
       if (st) st.textContent = '';
-      if (fm) fm.textContent = '';
+      if (fm) fm.innerHTML = '';
       return;
     }
     sec.hidden = false;
@@ -1836,13 +2046,21 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       var due = Math.max(0, b.activeCount - p.excused);
       var got = Math.min(p.present, due);
       var miss = Math.max(0, due - got);
-      var score;
+      var workRaw;
       if (mode === 'fixed') {
-        score = Math.max(0, 100 - Math.max(0, miss - grace) * step);
+        workRaw = Math.max(0, 100 - Math.max(0, miss - grace) * step);
       } else {
-        score = due > 0 ? 100 * got / due : 100;
+        workRaw = due > 0 ? 100 * got / due : 100;
       }
-      return { name: p.name, seq: p.seq, due: due, got: got, miss: miss, score: score };
+      var workScore = workRaw * 0.6;                 /* 作业分：满分 60 */
+      var att = attendanceOf(p);
+      var attendScore = att.score;                   /* 出勤分：满分 40 */
+      var score = Math.min(100, workScore + attendScore);
+      return {
+        name: p.name, seq: p.seq, due: due, got: got, miss: miss,
+        workRaw: workRaw, workScore: workScore, att: att,
+        score: score
+      };
     });
     rows.sort(function (x, y) {
       if (x.score !== y.score) return x.score - y.score;
@@ -1856,10 +2074,10 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         ' 分｜最低 ' + fmt1(low) + ' 分｜计入 ' + b.activeCount + ' 次作业';
     }
     if (fm) {
-      fm.textContent = (mode === 'fixed'
-        ? '平时分 = 100 − （缺交次数 − 宽限 ' + grace + ' 次）× 每次 ' + step + ' 分，最低 0 分。'
-        : '平时分 = 100 × 已交 ÷ 应交。') +
-        '及格所需期末 = (60 − 平时分 × ' + wPct + '%) ÷ (1 − ' + wPct + '%)。';
+      fm.innerHTML = '<div>平时分 = 作业分(60) + 出勤分(40)</div>' +
+        '<div>作业分 = (100 × 已交 ÷ 应交) × 60%' + (mode === 'fixed' ? '（当前为固定扣分算法）' : '') + '</div>' +
+        '<div>出勤分 = (100 − 扣分) × 40%，最低 0</div>' +
+        '<div>及格所需期末 = (60 − 平时分 × ' + wPct + '%) ÷ (1 − ' + wPct + '%)</div>';
     }
 
     if (!rows.length) { box.innerHTML = '<div class="empty">还没有统计结果。</div>'; return; }
@@ -1872,7 +2090,10 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         var n = (pass - r.score * w) / (1 - w);
         need = n <= 0 ? '已稳过' : (n > 100 ? '无法及格' : fmt1(n) + ' 分');
       }
-      return { name: r.name, seq: r.seq, due: r.due, got: r.got, miss: r.miss, score: r.score, need: need };
+      return {
+        name: r.name, seq: r.seq, due: r.due, got: r.got, miss: r.miss,
+        workScore: r.workScore, att: r.att, score: r.score, need: need
+      };
     });
 
     box.innerHTML = '<div class="sec-title">平时分明细' +
@@ -1881,13 +2102,25 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       '<div class="scrollbox"><table class="tb"><thead><tr>' +
       '<th style="width:48px">序</th><th>姓名</th><th style="width:54px">应交</th>' +
       '<th style="width:54px">已交</th><th style="width:54px">缺交</th>' +
+      '<th style="width:64px">作业分<br><span class="mini">满60</span></th>' +
+      '<th style="width:130px">迟到/早退/旷课/请假</th>' +
+      '<th style="width:60px">扣分</th>' +
+      '<th style="width:64px">出勤分<br><span class="mini">满40</span></th>' +
       '<th style="width:72px">平时分</th><th style="width:116px">及格所需期末</th></tr></thead><tbody>' +
       final.map(function (r, i) {
         var red = r.score < pass;
+        var a = r.att;
+        var attTxt = (a.late || a.early || a.truancy || a.leave)
+          ? '<span class="mini">迟' + a.late + '/早' + a.early + '/旷' + a.truancy + '/假' + a.leave + '</span>'
+          : '<span class="mini">—</span>';
         return '<tr><td class="mini">' + (i + 1) + '</td>' +
           '<td class="bname-cell">' + esc(r.name) + '</td>' +
           '<td>' + r.due + '</td><td>' + r.got + '</td>' +
           '<td' + (r.miss ? ' class="num"' : '') + '>' + r.miss + '</td>' +
+          '<td>' + fmt1(r.workScore) + '</td>' +
+          '<td>' + attTxt + '</td>' +
+          '<td' + (a.penalty ? ' class="num"' : '') + '>' + fmt1(a.penalty) + '</td>' +
+          '<td>' + fmt1(a.score) + '</td>' +
           '<td style="font-weight:700' + (red ? ';color:#d93b40' : ';color:#1c9b56') + '">' + fmt1(r.score) + '</td>' +
           '<td class="mini" style="font-weight:700' + (r.need === '无法及格' ? ';color:#d93b40' : '') + '">' + r.need + '</td></tr>';
       }).join('') + '</tbody></table></div>';
@@ -1901,8 +2134,10 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     var cpS = document.getElementById('btnCopyScore');
     if (cpS) cpS.addEventListener('click', function () {
       var lines = final.map(function (r) {
-        return r.name + ' 平时分 ' + fmt1(r.score) + '（应交 ' + r.due + '、已交 ' + r.got + '、缺 ' + r.miss +
-          '，期末需 ' + r.need + '）';
+        var a = r.att;
+        return r.name + ' 平时分 ' + fmt1(r.score) + '（作业 ' + fmt1(r.workScore) + '＋出勤 ' + fmt1(a.score) +
+          '；迟' + a.late + '/早' + a.early + '/旷' + a.truancy + '/假' + a.leave + '，扣' + fmt1(a.penalty) +
+          '；应交 ' + r.due + '、已交 ' + r.got + '、缺 ' + r.miss + '，期末需 ' + r.need + '）';
       });
       copyText(lines.join('\n'), function (ok) {
         flashScore(ok ? '平时分已复制（' + final.length + ' 人）' : '复制失败，请手动选中表格');
@@ -1911,12 +2146,16 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     var cvS = document.getElementById('btnCsvScore');
     if (cvS) cvS.addEventListener('click', function () {
       /* 纯数据表：第一行就是表头，Excel 里可直接框选、排序、筛选、做透视 */
-      var head = ['姓名', '名册序号', '应交', '已交', '缺交', '平时分', '及格所需期末', '计入次数'];
+      var head = ['姓名', '名册序号', '应交', '已交', '缺交', '作业分', '迟到', '早退', '旷课', '请假',
+        '出勤扣分', '出勤分', '平时分', '及格所需期末', '计入次数'];
       var lines = [head.join(',')];
       final.forEach(function (r) {
         /* 「20 分」这种带单位的值写进 CSV 时去掉单位，方便在 Excel 里按数值排序 */
         var needCsv = /分$/.test(r.need) ? r.need.replace(/\s*分$/, '') : r.need;
-        lines.push([csvCell(r.name), r.seq, r.due, r.got, r.miss, fmt1(r.score), csvCell(needCsv), b.activeCount].join(','));
+        var a = r.att;
+        lines.push([csvCell(r.name), r.seq, r.due, r.got, r.miss, fmt1(r.workScore),
+          a.late, a.early, a.truancy, a.leave, fmt1(a.penalty), fmt1(a.score),
+          fmt1(r.score), csvCell(needCsv), b.activeCount].join(','));
       });
       var d = new Date();
       var stamp = String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
@@ -2010,17 +2249,29 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     var st = document.getElementById('singleStatus');
     renderExtTip([]);
     if (!entries.length) {
-      if (opt.live || (live.kind === 'single' && live.handle)) {
-        st.className = 'status';
-        st.textContent = '「' + ((live.handle && live.handle.name) || '所选文件夹') +
-          '」里现在没有文件，实时监控仍在进行，学生一交就会自动出现';
-        state.singleSrc = null;
-        state.single = null;
-        renderSingle();
+      /* 空文件夹也照常出账：全员未交。不报错、不弹自查框（空文件夹本来就没有文件可匹配） */
+      var emptyRoot = (live.handle && live.handle.name) || '所选文件夹';
+      var emptyStudents = studentsOfClass(state.classPick);
+      if (!emptyStudents.length) {
+        st.className = 'status bad';
+        st.textContent = '当前班级没有名单，请先导入花名册';
         return;
       }
-      st.className = 'status bad';
-      st.textContent = '这个文件夹里没有文件';
+      var emptyRes = computeSingle([], emptyStudents, emptyRoot);
+      state.singleSrc = {
+        entries: [], batchName: emptyRoot, root: emptyRoot, groups: [],
+        looksLikeClass: false, tooFew: false, deepLevel: false, nameLike: 0,
+        rootMismatch: false, clsHint: '', clsErr: false
+      };
+      state.single = emptyRes;
+      state.singleBatch = emptyRoot;
+      var emptyTag = '';
+      if (opt.live) emptyTag = '；● 自动更新 ' + liveStamp();
+      else if (live.kind === 'single' && live.handle) emptyTag = '；● 实时监控中（3 秒/次）';
+      st.className = 'status';
+      st.textContent = '已读取「' + emptyRoot + '」，文件夹是空的，本次 ' + emptyStudents.length +
+        ' 人全部未交；认 ' + extLabelStr() + emptyTag;
+      renderSingle();
       return;
     }
     var students = studentsOfClass(state.classPick);
