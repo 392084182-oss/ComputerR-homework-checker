@@ -198,6 +198,10 @@ header .rule::after{right:-14px;background:#ff2e88;box-shadow:0 0 10px #ff2e88}
 .exttip .extdo{border:0;background:#eda11a;color:#fff;border-radius:9px;padding:4px 12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-left:6px;transition:background .15s}
 .exttip .extdo:hover{background:#d98f0c}
 .pane[hidden]{display:none}
+/* 花名册列表整块折叠：默认收起，只显示一行「已导入 N 个班，共 M 人」 */
+.rosterFold{margin-top:8px}
+.rosterFold > summary{margin-top:0;font-size:14px;line-height:1.6}
+.rosterFold > .book:first-of-type{margin-top:10px}
 .book{border:1px solid rgba(19,39,65,.07);border-radius:16px;padding:13px 15px;margin-bottom:10px;background:rgba(255,255,255,.6)}
 .book.skip{background:rgba(247,249,252,.7);border-style:dashed}
 .book .bhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -207,13 +211,19 @@ header .rule::after{right:-14px;background:#ff2e88;box-shadow:0 0 10px #ff2e88}
 .badge.warn{background:rgba(255,244,229,.95);color:#c25e00}
 .clsInput{border:1px solid rgba(19,39,65,.16);border-radius:12px;padding:6px 10px;font-size:14px;font-family:inherit;color:#16233a;width:200px;max-width:100%;background:#fff;box-shadow:0 1px 3px rgba(31,56,88,.12),inset 0 1px 0 #fff}
 /* 名单用等宽网格：列宽一致、同一行高度拉平，展开的考勤留在格内。
-   200px 是算出来的下限——四字姓名 + 已交 + 标为未交 刚好一行放得下，不会因为姓名长短换行破坏对齐 */
+   200px 下限 + 已交格子两行布局（名字+标签 / 标为未交+考勤），1200 宽正好排 5 个 */
 .namegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px;align-items:stretch}
 .namegrid > span{display:block;background:rgba(255,255,255,.86);border:1px solid rgba(19,39,65,.08);border-radius:10px;
   padding:6px 10px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
 .namegrid > span i{font-style:normal;color:#93a2b3;font-size:12px;margin-right:4px}
-/* 「标为未交 / 撤销补交」跟「已交」并排，把右边空位用掉，卡片少一行 */
-.namegrid > span > .btn.sm{display:inline-block;margin:0 0 0 6px;padding:1px 6px;font-size:11px;line-height:1.5;vertical-align:middle}
+/* 已交格子：绿色边框像「通过」，两行——第一行名字+标签，第二行「标为未交」+考勤折叠框并排 */
+.namegrid > span.pc{display:flex;flex-direction:column;gap:4px;border-color:rgba(28,155,86,.34);background:rgba(243,251,246,.95)}
+.namegrid > span.pc.is-makeup{background:#f1f8e9;border-color:#a5d6a7}
+.pc-nm{display:block;white-space:nowrap}
+.pc-ops{display:flex;align-items:center;gap:5px}
+.pc-ops > .btn.sm{flex:0 0 auto;margin:0;padding:1px 6px;font-size:11px;line-height:1.5}
+.namegrid > span.pc .pc-ops .attendFold{flex:1 1 0;min-width:0;margin:0;padding:1px 6px;border-radius:9px}
+.namegrid > span.pc .pc-ops .attendFold summary{padding:0;line-height:1.4}
 details summary{cursor:pointer;font-size:14px;color:#2563eb;font-weight:700;margin-top:10px;outline:none}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
 .stat{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.85);border-radius:18px;padding:12px 20px;min-width:116px;text-align:center;box-shadow:0 1px 3px rgba(31,56,88,.05)}
@@ -234,8 +244,10 @@ details summary{cursor:pointer;font-size:14px;color:#2563eb;font-weight:700;marg
 @media (max-width:840px){.miss{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:620px){.miss{grid-template-columns:repeat(2,1fr)}}
 .stu{background:rgba(255,255,255,.88);border:1px solid rgba(229,72,77,.26);border-radius:16px;padding:10px 12px;box-shadow:0 1px 3px rgba(229,72,77,.07)}
-.stu b{display:block;font-size:20px;color:#d93b40;font-weight:700;letter-spacing:1px}
+.stu b{display:block;font-size:18px;color:#d93b40;font-weight:700;letter-spacing:0}
 .stu .ops{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+/* 未交卡 5 列只有 222 宽，标签收窄一点才放得下「未交 + 迟到 + 早退」 */
+.stu .tag{padding:1px 4px;margin-left:4px}
 .attendFold{margin-top:6px}
 .attendFold summary{cursor:pointer;font-size:12px;color:#8b98a8;font-weight:700;padding:3px 0;user-select:none}
 .attendFold summary::marker{color:#8b98a8}
@@ -264,7 +276,11 @@ details summary{cursor:pointer;font-size:14px;color:#2563eb;font-weight:700;marg
 .foldSec .miss{margin-top:10px}
 .stu.gone{display:none}
 .empty{background:rgba(235,249,241,.85);border:1px solid rgba(28,155,86,.22);color:#14663a;border-radius:16px;padding:13px 16px;font-size:15px;font-weight:700}
-.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
+.tag{display:inline-block;border-radius:999px;padding:2px 7px;font-size:12px;font-weight:700;margin-left:5px}
+/* 考勤标签可点：点一下就是取消这个标记 */
+.tag.tagx{cursor:pointer;transition:filter .15s,transform .15s}
+.tag.tagx:hover{filter:brightness(.93);transform:translateY(-1px)}
+.tag.tagx:active{transform:translateY(0)}
 .tag.leave{background:rgba(255,244,229,.95);color:#c25e00}
 .tag.exempt{background:rgba(240,235,250,.95);color:#4a3ba8}
 .tag.makeup{background:rgba(235,249,241,.95);color:#1c9b56}
@@ -631,8 +647,13 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
 
   function cleanClass(s) {
     if (!s) return '';
-    var t = norm(s);
-    t = t.replace(/\.[a-z0-9]+$/i, '');
+    /* 这里不能走 norm()：norm 会把字母转小写（26工高B → 26工高b），
+       班名要原样显示，只做全角转半角、去空格、去扩展名和「花名册」这类尾巴 */
+    var t = String(s).replace(/[\uFF01-\uFF5E]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    });
+    t = t.replace(/\u3000/g, ' ').replace(/\s+/g, '');
+    t = t.replace(/\.[A-Za-z0-9]+$/, '');
     t = t.replace(/花名册|名册|学生名单|名单|考勤表|签到表|表格|班|表/g, '');
     /* 中文班级名里的括号恢复成全角，避免显示成「26应急数控技能(数控)」这种半角括号 */
     t = t.replace(/\(/g, '（').replace(/\)/g, '）');
@@ -1213,9 +1234,13 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     var next = [];
     for (var i = 0; i < state.marks.length; i++) {
       var m = state.marks[i];
-      /* 同组互斥：作业状态只替作业状态，出勤只替出勤 */
       if (m['class'] === cls && m.name === name && m.batch === (batch || '') &&
-          (m.group || 'work') === group) continue;
+          (m.group || 'work') === group) {
+        if (group !== 'attend') continue;                 /* 作业状态互斥，只留一个 */
+        if (m.type === type) continue;                    /* 考勤：同类型替换 */
+        if (type === 'truancy' || m.type === 'truancy') continue; /* 旷课与迟到/早退互斥 */
+        /* 迟到与早退可以同时存在，互相保留 */
+      }
       /* 标请假 = 这一次人没来，旧的考勤标记一并清掉，避免重复扣分；
          整学期请假（batch 为空）则清掉这个人所有作业的考勤标记 */
       if (isLeave && m['class'] === cls && m.name === name && (m.group || 'work') === 'attend') {
@@ -1226,6 +1251,33 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     if (type) {
       next.push({
         'class': cls, name: name, type: type, batch: batch || '', group: group,
+        note: '', at: new Date().toISOString()
+      });
+    }
+    state.marks = next;
+    state.dirty = true;
+    recomputeSingle();
+    recomputeBatch();
+    renderAll();
+  }
+
+  /* 考勤开关：点一次打上、再点一次取消。
+     迟到和早退可以并存；旷课与迟到/早退互斥（旷课=没来） */
+  function toggleAttend(cls, name, type, batch) {
+    batch = batch || '';
+    var has = false;
+    var next = [];
+    for (var i = 0; i < state.marks.length; i++) {
+      var m = state.marks[i];
+      if (m['class'] === cls && m.name === name && (m.group || 'work') === 'attend' && m.batch === batch) {
+        if (m.type === type) { has = true; continue; }                 /* 同类型：取消 */
+        if (type === 'truancy' || m.type === 'truancy') continue;      /* 互斥：清掉 */
+      }
+      next.push(m);
+    }
+    if (!has) {
+      next.push({
+        'class': cls, name: name, type: type, batch: batch, group: 'attend',
         note: '', at: new Date().toISOString()
       });
     }
@@ -1297,11 +1349,21 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         missing.push(st);
       }
     }
-    /* 出勤标记独立读取，和作业状态互不覆盖 */
+    /* 出勤标记独立读取，和作业状态互不覆盖；一个人可以同时有迟到和早退 */
     var attend = {};
     for (var k = 0; k < students.length; k++) {
-      var am = findMark(cls, students[k].name, batchName, 'attend');
-      if (am && ATTEND_TYPES[am.type]) attend[students[k].name] = am.type;
+      var nm = students[k].name;
+      var list = [];
+      var anyAll = [];
+      for (var j = 0; j < state.marks.length; j++) {
+        var am = state.marks[j];
+        if (am['class'] !== cls || am.name !== nm || (am.group || 'work') !== 'attend') continue;
+        if (!ATTEND_TYPES[am.type]) continue;
+        if (am.batch === batchName) { if (list.indexOf(am.type) === -1) list.push(am.type); }
+        else if (!am.batch) { if (anyAll.indexOf(am.type) === -1) anyAll.push(am.type); }
+      }
+      if (!list.length) list = anyAll;
+      if (list.length) attend[nm] = list;
     }
     return {
       batchName: batchName,
@@ -1350,9 +1412,11 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       var at = one.attend || {};
       var lateN = 0, earlyN = 0, truN = 0;
       Object.keys(at).forEach(function (nm) {
-        if (at[nm] === 'late') lateN++;
-        else if (at[nm] === 'early') earlyN++;
-        else if (at[nm] === 'truancy') truN++;
+        (at[nm] || []).forEach(function (tp) {
+          if (tp === 'late') lateN++;
+          else if (tp === 'early') earlyN++;
+          else if (tp === 'truancy') truN++;
+        });
       });
       return {
         batch: b,
@@ -1543,6 +1607,20 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         '<details><summary>查看姓名清单</summary><div class="namegrid">' + names + '</div></details>' +
       '</div>';
     });
+    /* 班级多的时候列表很长，整块收进一个折叠区，默认收起；
+       导入完想看哪个班的名单、或要改班名，点开就行 */
+    var okN = 0, totalN = 0;
+    state.books.forEach(function (b) {
+      if (b.ok) { okN++; totalN += b.students.length; }
+    });
+    var wasOpen = false;
+    var oldFold = box.querySelector('details.rosterFold');
+    if (oldFold) wasOpen = oldFold.open;
+    var badN = state.books.length - okN;
+    html = '<details class="rosterFold"' + (wasOpen ? ' open' : '') + '>' +
+      '<summary>已导入 ' + okN + ' 个班，共 ' + totalN + ' 人' +
+      (badN ? '（' + badN + ' 个没读到）' : '') + ' —— 点开查看名单 / 改班名</summary>' +
+      html + '</details>';
     box.innerHTML = html;
 
     var fits = box.querySelectorAll('.clsFit');
@@ -1674,24 +1752,38 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     }).join('') + '</div>';
   }
 
-  /* 考勤折叠：点三角才展开四个按钮，卡片矮一半。
-     leaveOff=true 用于已交名单——人已经交作业＝当天来了，请假置灰不可点；
-     未交、免交的卡片传 false，请假照常能点 */
+  /* 考勤折叠：点三角才展开按钮，卡片矮一半。
+     leaveOff=true 用于已交名单——人已经交作业＝当天来了，只可能是迟到/早退，
+     旷课、请假归到未交/免交那边去记；未交、免交的卡片传 false，四个按钮都有 */
   function attendFold(name, leaveOff) {
-    return '<details class="attendFold"><summary>考勤</summary>' +
+    return '<details class="attendFold" data-pk="att-' + esc(name) + '"><summary>考勤</summary>' +
       attendBtns(name, true, leaveOff === true) + '</details>';
+  }
+
+  /* 学生名字旁的考勤标签：可点，点一下就是取消这个标记 */
+  function attendTags(name, list) {
+    return (list || []).map(function (tp) {
+      return '<span class="tag ' + tp + ' tagx" data-act="attend" data-type="' + tp +
+        '" data-name="' + esc(name) + '" title="点一下取消">' + ATTEND_TYPES[tp] + '</span>';
+    }).join('');
   }
 
   /* 考勤框：请假归到这里，和旷课同一行；迟到、早退第二行。
      withLeave=false 用于已请假的人（人没来，不该再打考勤）
-     leaveOff=true 用于已交名单（人来了，请假置灰） */
+     leaveOff=true 用于已交名单（人来了，只留迟到/早退两个按钮） */
   function attendBtns(name, withLeave, leaveOff) {
     var n = esc(name);
+    if (leaveOff) {
+      return '<span class="attendOps">' +
+        '<span class="attendLbl">考勤</span>' +
+        '<span class="attendRow r1">' +
+        '<button class="btn sm" data-act="attend" data-type="late" data-name="' + n + '">迟到</button>' +
+        '<button class="btn sm" data-act="attend" data-type="early" data-name="' + n + '">早退</button>' +
+        '</span></span>';
+    }
     var leave = '';
     if (withLeave !== false) {
-      leave = leaveOff
-        ? '<button class="btn sm is-off" disabled title="已交作业＝当天来了，不用记请假">请假</button>'
-        : '<button class="btn sm" data-act="leave" data-name="' + n + '">请假</button>';
+      leave = '<button class="btn sm" data-act="leave" data-name="' + n + '">请假</button>';
     }
     return '<span class="attendOps">' +
       '<span class="attendLbl">考勤</span>' +
@@ -1707,6 +1799,11 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     var box = document.getElementById('singleOut');
     var s = state.single;
     if (!s) { box.innerHTML = ''; return; }
+    /* 先记下哪些折叠区现在是展开的：重绘后照原样恢复，
+       这样点考勤标签、点考勤按钮都不会把刚展开的框又收起来 */
+    var openState = {};
+    var olds = box.querySelectorAll('details[data-pk]');
+    for (var oi = 0; oi < olds.length; oi++) openState[olds[oi].getAttribute('data-pk')] = olds[oi].open;
     var cls = state.classPick;
     var src = state.singleSrc;
     var hasGroups = !!(src && src.groups && src.groups.length > 1);
@@ -1743,7 +1840,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
         '<button class="btn sm" id="btnExportInline" style="margin-left:8px">导出本班标记</button></div>';
     }
 
-    html += '<details class="foldSec" open><summary>未交名单（' + s.missing.length + ' 人）</summary>' +
+    html += '<details class="foldSec" open data-pk="sec-miss"><summary>未交名单（' + s.missing.length + ' 人）</summary>' +
       '<div class="row" style="margin:10px 0 0">' +
       '<button class="btn sm" id="btnCopySingle">复制未交名单</button>' +
       '<button class="btn sm" id="btnCsvSingle">导出 CSV</button></div>';
@@ -1755,8 +1852,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       (s.absent || []).forEach(function (n) { abSet[n] = 1; });
       var atMap = s.attend || {};
       html += '<div class="miss">' + s.missing.map(function (st) {
-        var atType = atMap[st.name];
-        var atTag = atType ? '<span class="tag ' + atType + '">' + ATTEND_TYPES[atType] + '</span>' : '';
+        var atTag = attendTags(st.name, atMap[st.name]);
         if (abSet[st.name]) {
           return '<div class="stu" data-name="' + esc(st.name) + '" style="border-color:#ef9a9a;background:#fdf2f2">' +
             '<b style="color:#c62828">' + esc(st.name) +
@@ -1778,7 +1874,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     }
 
     if (s.excused.length) {
-      html += '<details class="foldSec"><summary>请假 / 免交（' + s.excused.length + ' 人）</summary><div class="miss">' +
+      html += '<details class="foldSec" data-pk="sec-excused"><summary>请假 / 免交（' + s.excused.length + ' 人）</summary><div class="miss">' +
         s.excused.map(function (e) {
           var lbl = (e.whole ? '整学期' : '本次') + (e.type === 'leave' ? '请假' : '免交');
           var st2 = e.whole
@@ -1786,8 +1882,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
             : 'border:1px dashed #bcaaa4';
           /* 请假=人没来，不给考勤框；免交只是不交作业，人可能照常来，保留考勤框 */
           var isLeaveCard = (e.type === 'leave');
-          var atType2 = (s.attend || {})[e.name];
-          var atTag2 = atType2 ? '<span class="tag ' + atType2 + '">' + ATTEND_TYPES[atType2] + '</span>' : '';
+          var atTag2 = attendTags(e.name, (s.attend || {})[e.name]);
           return '<div class="stu" style="border-color:#ffb74d"><b style="color:#ef6c00">' + esc(e.name) +
             '<span class="tag ' + e.type + '" style="' + st2 + '">' + lbl + '</span>' + atTag2 + '</b>' +
             '<div class="ops">' +
@@ -1799,23 +1894,32 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     var mkSet = {};
     (s.makeup || []).forEach(function (n) { mkSet[n] = 1; });
     var mkCount = (s.makeup || []).length;
-    html += '<details style="margin-top:16px"><summary>已交名单（' + s.present.length + ' 人' +
+    html += '<details style="margin-top:16px" data-pk="sec-present"><summary>已交名单（' + s.present.length + ' 人' +
       (mkCount ? '，其中 ' + mkCount + ' 人是补交' : '') + '）</summary><div class="namegrid">' +
       s.present.map(function (n) {
-        var atType = (s.attend || {})[n];
-        var atTag = atType ? '<span class="tag ' + atType + '">' + ATTEND_TYPES[atType] + '</span>' : '';
+        var atTag = attendTags(n, (s.attend || {})[n]);
         if (!mkSet[n]) {
-          return '<span>' + esc(n) + '<span class="tag status">已交</span>' + atTag +
+          return '<span class="pc"><span class="pc-nm">' + esc(n) +
+            '<span class="tag status">已交</span>' + atTag + '</span>' +
+            '<span class="pc-ops">' +
             '<button class="btn sm" data-act="markAbsent" data-name="' + esc(n) + '">标为未交</button>' +
-            attendFold(n, true) + '</span>';
+            attendFold(n, true) + '</span></span>';
         }
-        return '<span style="border-color:#a5d6a7;background:#f1f8e9">' + esc(n) +
-          '<span class="tag status makeup">补交</span>' + atTag +
+        return '<span class="pc is-makeup"><span class="pc-nm">' + esc(n) +
+          '<span class="tag status makeup">补交</span>' + atTag + '</span>' +
+          '<span class="pc-ops">' +
           '<button class="btn sm" data-act="clear" data-name="' + esc(n) + '">撤销补交</button>' +
-          attendFold(n, true) + '</span>';
+          attendFold(n, true) + '</span></span>';
       }).join('') + '</div></details>';
 
     box.innerHTML = html;
+
+    /* 恢复折叠状态：默认折叠的仍折叠，用户点开的仍开着 */
+    var news = box.querySelectorAll('details[data-pk]');
+    for (var ni = 0; ni < news.length; ni++) {
+      var pk = news[ni].getAttribute('data-pk');
+      if (pk in openState) news[ni].open = openState[pk];
+    }
 
     var sbs = document.getElementById('singleBatchSel');
     if (sbs) sbs.addEventListener('change', function () {
@@ -1834,11 +1938,14 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     if (csv) csv.addEventListener('click', function () {
       var lines = ['姓名,状态,出勤'];
       var atAll = s.attend || {};
-      s.missing.forEach(function (x) { lines.push(csvCell(x.name) + ',未交,' + (ATTEND_TYPES[atAll[x.name]] || '')); });
-      s.present.forEach(function (n) { lines.push(csvCell(n) + ',已交,' + (ATTEND_TYPES[atAll[n]] || '')); });
+      function attText(nm) {
+        return (atAll[nm] || []).map(function (tp) { return ATTEND_TYPES[tp] || ''; }).join('、');
+      }
+      s.missing.forEach(function (x) { lines.push(csvCell(x.name) + ',未交,' + attText(x.name)); });
+      s.present.forEach(function (n) { lines.push(csvCell(n) + ',已交,' + attText(n)); });
       s.excused.forEach(function (e) {
         lines.push(csvCell(e.name) + ',' + (e.whole ? '整学期' : '本次') + (e.type === 'leave' ? '请假' : '免交') +
-          ',' + (ATTEND_TYPES[atAll[e.name]] || ''));
+          ',' + attText(e.name));
       });
       downloadText('未交名单_' + (state.classPick) + '_' + (s.batchName || '') + '.csv', lines.join('\r\n'));
     });
@@ -1853,9 +1960,7 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
       var act = t.getAttribute('data-act');
       if (act === 'clear') { clearMark(state.classPick, name); return; }
       if (act === 'attend') {
-        var tp = t.getAttribute('data-type');
-        var cur = findMark(state.classPick, name, s.batchName, 'attend');
-        setMark(state.classPick, name, (cur && cur.type === tp) ? '' : tp, s.batchName);
+        toggleAttend(state.classPick, name, t.getAttribute('data-type'), s.batchName);
         return;
       }
       if (act === 'markAbsent') { setMark(state.classPick, name, 'absent', s.batchName); return; }
@@ -2592,8 +2697,12 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     renderAll();
   }
 
+  /* 标记去重键：作业组按「人+批次」唯一；考勤组还要带上类型，
+     否则同一次作业的「迟到」和「早退」会互相覆盖 */
   function markKey(m) {
-    return (m['class'] || '') + '\u0001' + (m.name || '') + '\u0001' + (m.batch || '');
+    var g = m.group || (ATTEND_TYPES[m.type] ? 'attend' : 'work');
+    return (m['class'] || '') + '\u0001' + (m.name || '') + '\u0001' + (m.batch || '') + '\u0001' + g +
+      (g === 'attend' ? '\u0001' + (m.type || '') : '');
   }
 
   function mergeLoaded(data) {
@@ -2604,9 +2713,12 @@ footer{text-align:center;font-size:13px;color:#93a2b3;padding:16px 0 0}
     for (i = 0; i < addMarks.length; i++) {
       var m = addMarks[i];
       if (!m || !m.name || !m.type) continue;
+      /* 读回来的标记要保留 group：考勤标记（迟到/早退/旷课）丢了 group 会被当成作业状态，页面上就看不见了；
+         旧文件没有 group 字段的，按类型推回来 */
+      var g = m.group || (ATTEND_TYPES[m.type] ? 'attend' : 'work');
       mi[markKey(m)] = {
         'class': m['class'] || '', name: m.name, type: m.type,
-        batch: m.batch || '', note: m.note || '', at: m.at || new Date().toISOString()
+        batch: m.batch || '', group: g, note: m.note || '', at: m.at || new Date().toISOString()
       };
     }
     state.marks = Object.keys(mi).map(function (k) { return mi[k]; });
